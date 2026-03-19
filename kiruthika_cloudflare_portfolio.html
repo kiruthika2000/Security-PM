@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Security PM Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080c14;--bg2:#0d1320;--bg3:#111827;--surface:#141d2e;--surface2:#1a2540;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);--ink:#e8edf5;--ink2:#94a3b8;--ink3:#64748b;--orange:#f97316;--orange2:#fb923c;--orange3:rgba(249,115,22,0.12);--orange4:rgba(249,115,22,0.06);--blue:#3b82f6;--blue2:#60a5fa;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--serif:'DM Serif Display',Georgia,serif;--mono:'IBM Plex Mono',monospace;--sans:'DM Sans',sans-serif;}
+html{scroll-behavior:smooth}body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:1000}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(8,12,20,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:0.7rem;color:var(--orange);letter-spacing:0.08em}.nav-logo span{color:var(--ink3)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}.nav-links a{font-family:var(--mono);font-size:0.65rem;color:var(--ink3);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s}.nav-links a:hover{color:var(--orange)}
+.nav-status{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:0.6rem;color:var(--green)}.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,0.4)}50%{opacity:0.8;box-shadow:0 0 0 4px rgba(34,197,94,0)}}
+.hero{min-height:100vh;padding:8rem 3rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-300px;right:-300px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,0.04) 0%,transparent 60%);pointer-events:none}
+.hero-eyebrow{font-family:var(--mono);font-size:0.62rem;color:var(--orange);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp 0.6s 0.1s ease forwards}.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--orange)}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.05;letter-spacing:-0.01em;font-weight:400;margin-bottom:1.4rem;opacity:0;animation:fadeUp 0.6s 0.2s ease forwards}h1 em{font-style:italic;color:var(--orange)}
+.hero-sub{font-size:0.92rem;color:var(--ink2);line-height:1.8;font-weight:300;max-width:480px;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.6s 0.3s ease forwards}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.4s ease forwards}
+.btn-primary{padding:0.7rem 1.6rem;background:var(--orange);color:white;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;text-decoration:none;border-radius:4px;transition:background 0.2s;text-transform:uppercase;border:none;cursor:pointer}.btn-primary:hover{background:var(--orange2)}
+.btn-ghost{padding:0.7rem 1.6rem;border:1px solid var(--border2);color:var(--ink2);font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;text-decoration:none;border-radius:4px;transition:all 0.2s;text-transform:uppercase}.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.threat-terminal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;overflow:hidden;opacity:0;animation:fadeUp 0.6s 0.3s ease forwards}
+.term-header{background:var(--surface);padding:0.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.term-dots{display:flex;gap:6px}.term-dot{width:10px;height:10px;border-radius:50%}
+.term-title{font-family:var(--mono);font-size:0.6rem;color:var(--ink3);letter-spacing:0.08em}
+.term-body{padding:1.2rem;font-family:var(--mono);font-size:0.65rem}
+.term-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}.term-row:last-child{border-bottom:none}
+.term-label{color:var(--ink3)}.term-val{font-weight:500}.term-green{color:var(--green)}.term-orange{color:var(--orange)}.term-blue{color:var(--blue2)}.term-red{color:var(--red)}
+.feed-item{padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start}.feed-item:last-child{border-bottom:none}
+.feed-time{color:var(--ink3);white-space:nowrap;font-size:0.58rem;margin-top:1px}.feed-text{color:var(--ink2);font-size:0.6rem;line-height:1.5}
+.feed-badge{display:inline-block;font-size:0.5rem;padding:1px 5px;border-radius:2px;font-weight:500;margin-right:4px;text-transform:uppercase}
+.badge-red{background:rgba(239,68,68,0.15);color:var(--red)}.badge-amber{background:rgba(245,158,11,0.15);color:var(--amber)}.badge-green{background:rgba(34,197,94,0.15);color:var(--green)}
+.chart-mini{height:80px;margin-top:0.8rem}
+.metrics-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.metric-box{padding:2rem 1.5rem;text-align:center;border-right:1px solid var(--border);transition:background 0.2s}.metric-box:last-child{border-right:none}.metric-box:hover{background:var(--surface2)}
+.metric-num{font-family:var(--serif);font-size:3rem;font-weight:400;line-height:1;color:var(--orange);display:block}.metric-sfx{font-size:1.8rem;color:var(--orange2)}
+.metric-lbl{font-family:var(--mono);font-size:0.55rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;margin-top:6px;line-height:1.5}
+section{padding:5rem 3rem}.sec-eyebrow{font-family:var(--mono);font-size:0.6rem;color:var(--orange);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:0.8rem}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;letter-spacing:-0.01em;line-height:1.1;margin-bottom:2.5rem}h2 em{font-style:italic;color:var(--orange)}
+.cases-bg{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.case-tabs{display:flex;border-bottom:1px solid var(--border2);margin-bottom:3rem;overflow-x:auto}
+.case-tab{font-family:var(--mono);font-size:0.6rem;padding:0.9rem 1.4rem;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;transition:all 0.2s}
+.case-tab.active{color:var(--orange);border-bottom-color:var(--orange)}.case-tab:hover{color:var(--ink)}
+.case-panel{display:none}.case-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.cp-num{font-family:var(--mono);font-size:0.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem}
+.cp-title{font-family:var(--serif);font-size:1.5rem;font-weight:400;line-height:1.2;margin-bottom:0.8rem}
+.cp-context{background:var(--orange4);border-left:2px solid var(--orange);padding:0.8rem 1rem;border-radius:0 4px 4px 0;font-family:var(--mono);font-size:0.65rem;color:var(--orange2);line-height:1.6;margin-bottom:1rem}
+.cp-desc{font-size:0.85rem;color:var(--ink2);line-height:1.8;font-weight:300;margin-bottom:1.2rem}
+.cp-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem}.cp-tag{font-family:var(--mono);font-size:0.55rem;padding:3px 8px;border:1px solid var(--border2);color:var(--ink3);border-radius:3px;letter-spacing:0.04em}
+.cp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem}
+.kpi-box{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:0.9rem;text-align:center}
+.kpi-val{font-family:var(--serif);font-size:1.5rem;font-weight:400;display:block;line-height:1}.kpi-lbl{font-family:var(--mono);font-size:0.5rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.07em;margin-top:4px}
+.chart-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1.2rem}
+.chart-title{font-family:var(--mono);font-size:0.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.8rem}
+.skills-bg{background:var(--bg3);border-top:1px solid var(--border)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.2rem;transition:all 0.3s;opacity:0;transform:translateY(10px)}
+.skill-card.visible{opacity:1;transform:translateY(0)}.skill-card:hover{border-color:var(--orange);background:var(--surface2)}
+.sc-label{font-family:var(--mono);font-size:0.58rem;color:var(--orange);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border)}
+.sc-tags{display:flex;flex-wrap:wrap;gap:0.35rem}.sc-tag{font-size:0.75rem;color:var(--ink2);background:var(--bg2);border:1px solid var(--border);padding:3px 8px;border-radius:3px;font-weight:300;transition:all 0.2s}.sc-tag:hover{background:rgba(249,115,22,0.08);border-color:var(--orange);color:var(--orange)}
+.about-sec{padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-quote{font-family:var(--serif);font-size:1.4rem;font-style:italic;line-height:1.6;color:var(--ink);border-left:2px solid var(--orange);padding-left:1.5rem;margin-bottom:1.5rem}
+.about-sub{font-size:0.88rem;color:var(--ink2);line-height:1.8;font-weight:300}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.3rem;margin-bottom:0.8rem}
+.edu-school{font-family:var(--serif);font-size:1.05rem;color:var(--orange);margin-bottom:0.2rem}.edu-degree{font-size:0.85rem;color:var(--ink);margin-bottom:0.3rem}.edu-meta{font-family:var(--mono);font-size:0.6rem;color:var(--ink3)}
+.gpa-badge{display:inline-block;background:rgba(249,115,22,0.12);border:1px solid var(--orange);color:var(--orange);font-family:var(--mono);font-size:0.58rem;padding:2px 8px;border-radius:3px;margin-left:8px}
+.contact-sec{background:var(--surface);border-top:1px solid var(--border);padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.c-links{display:flex;flex-direction:column;gap:0.7rem}
+.c-link{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1.1rem;border:1px solid var(--border2);color:var(--ink2);text-decoration:none;font-family:var(--mono);font-size:0.65rem;border-radius:4px;transition:all 0.2s}.c-link:hover{border-color:var(--orange);color:var(--orange)}
+.c-tag{font-size:0.55rem;color:var(--ink3);letter-spacing:0.08em;text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){nav{padding:0.8rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:2.5rem}.metrics-strip{grid-template-columns:1fr 1fr}section,.about-sec,.contact-sec{padding:3.5rem 1.5rem}.case-panel.active{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.contact-sec,.about-sec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">kiruthika<span>.</span>venkatesan <span style="color:rgba(255,255,255,0.1);margin:0 6px">/</span> <span style="color:var(--ink3)">security pm</span></div>
+  <ul class="nav-links"><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="nav-status"><span class="status-dot"></span>Available · Washington, DC</div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Email Security · Zero Trust · AI-Native PM</div>
+    <h1>Building security products that <em>displace</em> legacy thinking.</h1>
+    <p class="hero-sub">Product Manager with 4+ years shipping enterprise security platforms, AI-driven threat intelligence, and cloud-native tools that help CISOs work smarter — not harder.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View case studies →</button>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="threat-terminal">
+    <div class="term-header">
+      <div class="term-dots"><div class="term-dot" style="background:#ef4444"></div><div class="term-dot" style="background:#f59e0b"></div><div class="term-dot" style="background:#22c55e"></div></div>
+      <div class="term-title">THREAT_INTELLIGENCE_DASHBOARD · LIVE</div>
+      <div style="font-family:var(--mono);font-size:0.55rem;color:var(--green)">● ACTIVE</div>
+    </div>
+    <div class="term-body">
+      <div style="margin-bottom:0.8rem">
+        <div class="term-row"><span class="term-label">Daily events processed</span><span class="term-val term-orange" id="ev-count">0</span></div>
+        <div class="term-row"><span class="term-label">BEC detections (24h)</span><span class="term-val term-red" id="bec-count">0</span></div>
+        <div class="term-row"><span class="term-label">Phishing blocked</span><span class="term-val term-amber" id="ph-count">0</span></div>
+        <div class="term-row"><span class="term-label">ML triage coverage</span><span class="term-val term-green">89%</span></div>
+        <div class="term-row"><span class="term-label">Analyst triage time</span><span class="term-val term-green">52 min ↓ 79%</span></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:0.55rem;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">Live threat feed</div>
+      <div class="feed-item"><span class="feed-time">00:03</span><div class="feed-text"><span class="feed-badge badge-red">CRITICAL</span>BEC attempt · CEO impersonation · finance@acmecorp.io</div></div>
+      <div class="feed-item"><span class="feed-time">00:07</span><div class="feed-text"><span class="feed-badge badge-amber">HIGH</span>Phishing link flagged · credential harvesting · ml_confidence: 0.94</div></div>
+      <div class="feed-item"><span class="feed-time">00:12</span><div class="feed-text"><span class="feed-badge badge-green">RESOLVED</span>Zero Trust policy enforced · identity verification · access blocked</div></div>
+      <div class="chart-mini"><canvas id="heroChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<div class="metrics-strip">
+  <div class="metric-box"><span class="counter metric-num" data-target="79">0</span><span class="metric-sfx">%</span><div class="metric-lbl">Triage time<br>reduction</div></div>
+  <div class="metric-box"><span class="counter metric-num" data-target="33">0</span><span class="metric-sfx">%</span><div class="metric-lbl">Competitive win<br>rate lift</div></div>
+  <div class="metric-box"><span class="counter metric-num" data-target="41">0</span><span class="metric-sfx">%</span><div class="metric-lbl">Investigation<br>time reduction</div></div>
+  <div class="metric-box"><span class="counter metric-num" data-target="44">0</span><span class="metric-sfx">%</span><div class="metric-lbl">New logo<br>growth</div></div>
+</div>
+
+<section id="work" class="cases-bg">
+  <div class="sec-eyebrow">Case studies</div>
+  <h2>Security products I've shipped.<br><em>Outcomes that held up.</em></h2>
+  <div class="case-tabs">
+    <div class="case-tab active" onclick="showCase(0,this)">Threat Triage · AI</div>
+    <div class="case-tab" onclick="showCase(1,this)">CISO Dashboards</div>
+    <div class="case-tab" onclick="showCase(2,this)">BEC · Phishing</div>
+    <div class="case-tab" onclick="showCase(3,this)">Zero Trust Platform</div>
+  </div>
+  <div class="case-panel active" id="case0">
+    <div>
+      <div class="cp-num">01 — AI Threat Triage · FINRA · 2025</div>
+      <div class="cp-title">From 4 Hours of Noise to 52 Minutes of Signal</div>
+      <div class="cp-context">75B+ daily market surveillance events. No prioritization layer. Critical signals buried in noise — consuming 4+ analyst hours daily.</div>
+      <div class="cp-desc">Wrote high-fidelity PRDs for an ML-based event scoring model that ranked threats by severity before analysts touched them. Partnered with engineering on data pipeline architecture and built intuitive dashboards surfacing actionable insights by confidence score. Set one hard success metric before building: triage time under 60 minutes.</div>
+      <div class="cp-tags"><span class="cp-tag">ML Detection</span><span class="cp-tag">Threat Intelligence</span><span class="cp-tag">High-Fidelity PRDs</span><span class="cp-tag">Actionable Insights</span><span class="cp-tag">Data Pipeline</span></div>
+      <div class="cp-kpis">
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--orange)">79%</span><span class="kpi-lbl">Triage reduction</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">0</span><span class="kpi-lbl">Missed critical events</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--blue2)">52m</span><span class="kpi-lbl">From 4.1 hours</span></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Analyst triage time (hours/day) — before & after ML scoring</div>
+      <div style="position:relative;height:220px"><canvas id="chart0"></canvas></div>
+      <div style="font-family:var(--mono);font-size:0.55rem;color:var(--orange);margin-top:8px;text-align:center">ML scoring layer shipped at week 5 ↑</div>
+    </div>
+  </div>
+  <div class="case-panel" id="case1">
+    <div>
+      <div class="cp-num">02 — CISO Dashboard Redesign · Cognizant · 2023</div>
+      <div class="cp-title">Dashboards That Answer Questions, Not Just Display Data</div>
+      <div class="cp-context">Enterprise security dashboards: 40+ minutes to first actionable insight. CISOs drowning in charts that couldn't answer their 4 daily questions.</div>
+      <div class="cp-desc">Ran 15 CISO discovery sessions to identify the 4 questions covering 80% of security review time. Rebuilt the dashboard information hierarchy entirely around those questions — from PRD through global launch. Used recommendation-driven data visualization to surface insights practitioners could act on immediately.</div>
+      <div class="cp-tags"><span class="cp-tag">CISO Discovery</span><span class="cp-tag">Data Visualization</span><span class="cp-tag">Recommendation-Driven</span><span class="cp-tag">Dashboard Design</span><span class="cp-tag">PRDs</span></div>
+      <div class="cp-kpis">
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--orange)">8m</span><span class="kpi-lbl">From 43 minutes</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">3.1x</span><span class="kpi-lbl">Session depth</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--blue2)">61</span><span class="kpi-lbl">NPS from 28</span></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Time-to-first-actionable-insight (minutes)</div>
+      <div style="position:relative;height:220px"><canvas id="chart1"></canvas></div>
+    </div>
+  </div>
+  <div class="case-panel" id="case2">
+    <div>
+      <div class="cp-num">03 — BEC & Phishing Detection · Cognizant · 2022</div>
+      <div class="cp-title">Winning CISO Evaluations on Detection, Not Brand</div>
+      <div class="cp-context">Losing deals to legacy incumbents on BEC and phishing detection gaps. The product was technically sound — the roadmap and narrative were not.</div>
+      <div class="cp-desc">Ran competitive analysis across 4 major incumbents. Identified BEC and phishing detection accuracy as the critical displacement lever. Authored PRDs for ML-assisted threat classification, then built a risk-led CISO narrative translating technical capabilities into business outcomes — not feature lists.</div>
+      <div class="cp-tags"><span class="cp-tag">BEC Detection</span><span class="cp-tag">Phishing</span><span class="cp-tag">Competitive Analysis</span><span class="cp-tag">Displacement Strategy</span><span class="cp-tag">CISO Storytelling</span></div>
+      <div class="cp-kpis">
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--orange)">33%</span><span class="kpi-lbl">Win rate lift</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">4</span><span class="kpi-lbl">New logos won</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--blue2)">2Q</span><span class="kpi-lbl">To measurable impact</span></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Competitive win rate — quarterly trend</div>
+      <div style="position:relative;height:220px"><canvas id="chart2"></canvas></div>
+    </div>
+  </div>
+  <div class="case-panel" id="case3">
+    <div>
+      <div class="cp-num">04 — Zero Trust Platform · Cognizant · 2021–2024</div>
+      <div class="cp-title">Unifying Identity, Access & Data Into One Security Posture</div>
+      <div class="cp-context">Fortune 500 clients: fragmented identity, access, and data governance silos with no unified security visibility layer.</div>
+      <div class="cp-desc">Defined product vision for a cloud-native, identity-aware platform. Ran discovery with 14 enterprise security leads, authored high-fidelity PRDs across 4 cross-functional releases. Evangelized the unified security posture story to CISOs using risk-led narratives that displaced legacy tooling stacks.</div>
+      <div class="cp-tags"><span class="cp-tag">Zero Trust</span><span class="cp-tag">Identity-Aware</span><span class="cp-tag">Cloud-Native</span><span class="cp-tag">Security Posture</span><span class="cp-tag">Fortune 500</span></div>
+      <div class="cp-kpis">
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--orange)">41%</span><span class="kpi-lbl">Investigation time ↓</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--green)">34%</span><span class="kpi-lbl">ARR expansion</span></div>
+        <div class="kpi-box"><span class="kpi-val" style="color:var(--blue2)">1.8</span><span class="kpi-lbl">Tools (from 4.2)</span></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Security tool consolidation per client</div>
+      <div style="position:relative;height:220px"><canvas id="chart3"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-bg">
+  <div class="sec-eyebrow">Technical skills</div>
+  <h2>What I bring to<br><em>enterprise security PM.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card" data-animate><div class="sc-label">Email Security & Threats</div><div class="sc-tags"><span class="sc-tag">Email Security</span><span class="sc-tag">BEC</span><span class="sc-tag">Phishing</span><span class="sc-tag">Threat Intelligence</span><span class="sc-tag">M365</span><span class="sc-tag">Google Workspace</span><span class="sc-tag">Mail Flow</span></div></div>
+    <div class="skill-card" data-animate><div class="sc-label">Zero Trust Architecture</div><div class="sc-tags"><span class="sc-tag">Zero Trust</span><span class="sc-tag">CASB</span><span class="sc-tag">DLP</span><span class="sc-tag">Gateway</span><span class="sc-tag">Identity-Aware</span><span class="sc-tag">Security Posture</span><span class="sc-tag">Cloud-Native</span></div></div>
+    <div class="skill-card" data-animate><div class="sc-label">AI & ML Product</div><div class="sc-tags"><span class="sc-tag">AI-Native</span><span class="sc-tag">ML Detection</span><span class="sc-tag">LLMs</span><span class="sc-tag">OpenAI API</span><span class="sc-tag">Threat Data</span><span class="sc-tag">Recommendation-Driven</span></div></div>
+    <div class="skill-card" data-animate><div class="sc-label">Product Leadership</div><div class="sc-tags"><span class="sc-tag">Strategic Roadmap</span><span class="sc-tag">High-Fidelity PRDs</span><span class="sc-tag">Product Lifecycle</span><span class="sc-tag">Displacement Strategy</span><span class="sc-tag">New Logo Growth</span></div></div>
+    <div class="skill-card" data-animate><div class="sc-label">Enterprise & CISOs</div><div class="sc-tags"><span class="sc-tag">CISO Storytelling</span><span class="sc-tag">Fortune 500</span><span class="sc-tag">Global 2000</span><span class="sc-tag">Evangelism</span><span class="sc-tag">API Integrations</span><span class="sc-tag">Ecosystem</span></div></div>
+    <div class="skill-card" data-animate><div class="sc-label">Analytics & Visualization</div><div class="sc-tags"><span class="sc-tag">Actionable Insights</span><span class="sc-tag">Data Visualization</span><span class="sc-tag">Dashboard Design</span><span class="sc-tag">SQL</span><span class="sc-tag">Threat Data</span><span class="sc-tag">Operational Excellence</span></div></div>
+  </div>
+</section>
+
+<section id="about" class="about-sec">
+  <div>
+    <div class="sec-eyebrow">About me</div>
+    <div class="about-quote">"We're not looking for people who wait for a polished roadmap — we're looking for builders who see the cracks."</div>
+    <p class="about-sub">At FINRA I worked on systems processing 75B+ daily events — not a polished product, a live fire environment where every missed signal had consequences. That's where I learned that security PM isn't about features. It's about the outcomes practitioners depend on when it matters most. I build products that earn trust from CISOs and engineers alike — through rigor, specificity, and obsession with getting the detection right.</p>
+  </div>
+  <div>
+    <div class="edu-card">
+      <div class="edu-school">University of Denver <span class="gpa-badge">3.97 GPA</span></div>
+      <div class="edu-degree">MS in Information Technology — In Progress</div>
+      <div class="edu-meta">Aug 2024 – May 2026 · Denver, CO</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school" style="color:var(--ink2)">Anna University</div>
+      <div class="edu-degree">BE in Computer Science Engineering <span style="font-family:var(--mono);font-size:0.62rem;color:var(--ink3);margin-left:6px">GPA 3.8</span></div>
+      <div class="edu-meta">Aug 2017 – May 2021</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem">
+      <span style="font-family:var(--mono);font-size:0.58rem;background:rgba(249,115,22,0.12);border:1px solid var(--orange);color:var(--orange);padding:3px 10px;border-radius:3px">Certified Scrum Master</span>
+      <span style="font-family:var(--mono);font-size:0.58rem;background:var(--surface);border:1px solid var(--border2);color:var(--ink3);padding:3px 10px;border-radius:3px">AWS Cloud Practitioner</span>
+      <span style="font-family:var(--mono);font-size:0.58rem;background:var(--surface);border:1px solid var(--border2);color:var(--ink3);padding:3px 10px;border-radius:3px">Google PM Certificate</span>
+      <span style="font-family:var(--mono);font-size:0.58rem;background:var(--surface);border:1px solid var(--border2);color:var(--ink3);padding:3px 10px;border-radius:3px">Lean Six Sigma Green Belt</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div>
+    <div class="sec-eyebrow">Let's connect</div>
+    <h2>Ready to build the next-gen <em>security platform.</em></h2>
+    <p style="font-family:var(--mono);font-size:0.65rem;color:var(--ink3);line-height:1.8;margin-top:1rem">Washington, DC · Authorized to work in the US<br>Available for on-site roles · Open to Austin TX, Atlanta GA,<br>Seattle WA, Denver CO</p>
+  </div>
+  <div class="c-links">
+    <a href="mailto:kiruthikavenkat2704@gmail.com" class="c-link">kiruthikavenkat2704@gmail.com<span class="c-tag">Email</span></a>
+    <a href="tel:+17208135590" class="c-link">(+1) 720-813-5590<span class="c-tag">Phone</span></a>
+    <div class="c-link" style="cursor:default">University of Denver · MS IT · GPA 3.97<span class="c-tag">Education</span></div>
+    <div class="c-link" style="cursor:default">CS Engineering · Anna University · GPA 3.8<span class="c-tag">Foundation</span></div>
+  </div>
+</section>
+
+<script>
+function showCase(idx,el){document.querySelectorAll('.case-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.case-tab').forEach(t=>t.classList.remove('active'));document.getElementById('case'+idx).classList.add('active');el.classList.add('active');}
+const CD={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10,family:'IBM Plex Mono'}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10,family:'IBM Plex Mono'}}}}};
+window.addEventListener('load',()=>{
+  new Chart(document.getElementById('heroChart'),{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{data:[412,389,441,398,467,521,489],borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.08)',fill:true,tension:0.4,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
+  new Chart(document.getElementById('chart0'),{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10'],datasets:[{data:[4.1,4.2,3.9,4.0,3.8,1.8,1.2,0.9,0.87,0.87],borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.08)',fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#f97316'},{data:[4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1],borderColor:'#334155',borderDash:[4,3],fill:false,pointRadius:0}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,ticks:{...CD.scales.y.ticks,callback:v=>v+'h'}}}}});
+  new Chart(document.getElementById('chart1'),{type:'bar',data:{labels:['Before redesign','After redesign'],datasets:[{data:[43,8],backgroundColor:['#334155','#f97316'],borderRadius:4}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,ticks:{...CD.scales.y.ticks,callback:v=>v+'m'}}}}});
+  new Chart(document.getElementById('chart2'),{type:'line',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[{data:[48,51,56,64],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#22c55e'}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,ticks:{...CD.scales.y.ticks,callback:v=>v+'%'}}}}});
+  new Chart(document.getElementById('chart3'),{type:'bar',data:{labels:['Client A','Client B','Client C','Client D','Client E'],datasets:[{data:[5,4,3,6,4],backgroundColor:'#334155',borderRadius:3,label:'Before'},{data:[2,1,2,2,1],backgroundColor:'#f97316',borderRadius:3,label:'After'}]},options:{...CD,plugins:{legend:{display:true,labels:{color:'#64748b',font:{size:10,family:'IBM Plex Mono'}}}}}});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const target=parseInt(e.target.dataset.target);let c=0;const step=target/40;const t=setInterval(()=>{c=Math.min(c+step,target);e.target.textContent=Math.round(c);if(c>=target)clearInterval(t);},30);obs.unobserve(e.target);});},{threshold:0.5});
+  document.querySelectorAll('.counter[data-target]').forEach(c=>obs.observe(c));
+  setTimeout(()=>{const anim=(el,target,fmt)=>{let c=0;const s=target/35;const t=setInterval(()=>{c=Math.min(c+s,target);el.textContent=fmt(Math.round(c));if(c>=target)clearInterval(t);},35);};anim(document.getElementById('ev-count'),75000000000,v=>v.toLocaleString());setTimeout(()=>anim(document.getElementById('bec-count'),2847,v=>v.toLocaleString()),200);setTimeout(()=>anim(document.getElementById('ph-count'),18293,v=>v.toLocaleString()),400);},600);
+  const cardObs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80);});},{threshold:0.1});
+  document.querySelectorAll('[data-animate]').forEach(el=>cardObs.observe(el));
+});
+</script>
+</body>
+</html>
